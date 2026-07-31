@@ -27,7 +27,7 @@ Every item Stripe's activation review checks for a SaaS business, verified again
 
 **Overall: PASS — 10/10. No blockers for submitting activation.**
 
-> Known non-blocking note: the bare apex `https://fawateer.ai/` serves the site (HTTP 200); `https://www.fawateer.ai/` currently returns 403. Always give Stripe the apex URLs below — never the `www` variant.
+> Note (resolved 31 Jul 2026): `https://www.fawateer.ai/` previously returned 403 (Cloudflare Error 1000 — stale `www` A records pointing at Cloudflare IPs). Fixed via a proxied `www` DNS record + a 301 Redirect Rule to the apex; verified: `www` → 301 → `https://fawateer.ai/` with path and query preserved, no loop, valid certificate. The apex URLs below remain the canonical ones to give Stripe.
 
 ---
 
